@@ -1,0 +1,27 @@
+.warning{
+    font-weight: 700;
+    list-style: none;
+}
+
+.user-info{
+    border: 1px solid rgba(10, 44, 117, 0.5);
+    background-color: rgba(10, 44, 117, 0.025);
+    list-style: none;
+    text-decoration: none;
+    line-height: 2;
+    margin: 0;
+    padding: 10px 30px;
+    border-radius: 10px;
+
+    &:hover{
+        background-color: rgb(212, 226, 255);
+        transition: 0.4s;
+    }
+    &:not(:hover){
+        transition: 0.4s;
+    }
+
+    li{
+        cursor: default;
+    }
+}

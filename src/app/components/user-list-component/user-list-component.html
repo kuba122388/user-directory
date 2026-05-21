@@ -1,0 +1,32 @@
+@if (errorMessage()) {
+<div class="error">
+    Error occured: {{errorMessage()}}
+</div>
+}
+@else if (isLoading()) {
+<div class="loading">
+    Loading data...
+</div>
+}
+@else{
+<div class="search-container">
+    <input class="search-input" type="text" placeholder="Search by name..." (input)="onSearch($event.target.value)">
+</div>
+
+<div class="container">
+    <ul class="user-list">
+        @for (user of filteredUsers(); track user.id) {
+        <li class="user-item" (click)="selectUser(user)">
+            <span class="user-name">{{user.name}}</span>
+            -
+            <span class="user-email">{{user.email}}</span>
+        </li>
+        }
+        @empty{
+        <li class="warning">No entries found.</li>
+        }
+    </ul>
+
+    <user-details-component class="user-details" [user]="chosenUser()"></user-details-component>
+</div>
+}

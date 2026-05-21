@@ -1,0 +1,11 @@
+@if (user){
+<ul class="user-info">
+    <li><strong>Name:</strong> {{user.name}}</li>
+    <li><strong>Email:</strong> {{user.email}}</li>
+    <li><strong>Phone:</strong> {{user.phone}}</li>
+    <li><strong>Company name:</strong> {{user.company.name}}</li>
+</ul>
+}
+@else {
+<div class="warning">No user selected</div>
+}
